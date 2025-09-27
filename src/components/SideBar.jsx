@@ -22,8 +22,8 @@ const SideBar = ({selectedCategory, setSelectedCategory}) => (
                 style={{background: category.name === selectedCategory && '#FC1503'}}
 
             >
-                <span className={`${category.name === selectedCategory ? 'text-white' : 'text-red-600'} mr-[15px]`}>{category.icon}</span>
-                <span className={`${category.name === selectedCategory ? 'opacity-100' : 'opacity-50'}`}>{category.name}</span>
+                <span className={`${category.name === selectedCategory ? 'text-white' : 'text-red-600'}  max-sm:text-sm mr-[5px]`}>{category.icon}</span>
+                <span className={`${category.name === selectedCategory ? 'opacity-100' : 'opacity-50'} max-sm:text-sm `}>{category.name}</span>
             </button>
         ))}
     </Stack>

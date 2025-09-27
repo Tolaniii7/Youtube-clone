@@ -12,7 +12,7 @@ const Navbar = () =>
       className='bg-black top-0 sticky justify-between'
     > 
       <Link to="/" className='flex items-center'>
-        <img src={logo} alt="logo" width={100} height={14}/>
+        <img src={logo} alt="logo" className='max-sm:w-15' width={100} height={14}/>
       </Link>
       <SearchBar/>
     </Stack>
