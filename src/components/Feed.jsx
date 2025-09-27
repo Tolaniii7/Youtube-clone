@@ -3,14 +3,18 @@ import { useState, useEffect } from 'react';
 import SideBar from './SideBar';
 import Videos from './Videos';
 import { fetchFromAPI } from '../utils/fetchFromAPI';
+import Loading from './Loading';
 
 const Feed = () => {
   const [selectedCategory, setSelectedCategory] = useState('New');
   const [videos, setVideos] = useState([])
 
+
   useEffect (() => {
     fetchFromAPI(`search?part=snippet&q=${selectedCategory}`).then((data)=> setVideos(data.items))
   },[selectedCategory])
+
+  
 
   return (
     <Stack sx={{flexDirection: {sx: 'column', md: 'row'}}}>
@@ -31,7 +35,9 @@ const Feed = () => {
           {selectedCategory} <span className='text-[#FC1503]'>Videos</span>
         </Typography>
 
-        <Videos videos={videos}/>
+        {!videos.length && <Loading/>}
+        
+        <Videos videos={videos}/> 
       </Box>
 
     </Stack>
